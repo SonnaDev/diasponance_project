@@ -13,13 +13,21 @@
 
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background-color: #f5f3ff;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-text-size-adjust: 100%;
 }
 
+/* ===== COMPOSANTS ===== */
 .card {
   background: white;
   border-radius: 16px;
@@ -37,6 +45,8 @@ body {
   border: none;
   cursor: pointer;
   transition: all 0.2s;
+  display: inline-block;
+  text-align: center;
 }
 
 .btn-primary:hover {
@@ -70,6 +80,7 @@ body {
   outline: none;
   transition: border-color 0.2s;
   background: white;
+  box-sizing: border-box;
 }
 
 .input:focus {
@@ -104,6 +115,7 @@ body {
   font-weight: 500;
 }
 
+/* ===== ANIMATIONS ===== */
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-10px); }
@@ -130,36 +142,166 @@ body {
 .pulse { animation: pulse-soft 2s ease-in-out infinite; }
 .slide-in { animation: slide-in 0.6s ease forwards; }
 
+/* ===== ACCESSIBILITÉ ===== */
+:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 2px;
+}
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== RESPONSIVE MOBILE ===== */
 @media (max-width: 768px) {
-  /* Navigation mobile */
-  nav {
-    padding: 0.75rem 1rem !important;
+
+  /* Navigation */
+  .nav-links {
+    display: none !important;
   }
 
-  /* Grilles */
-  .grid-mobile {
-    grid-template-columns: 1fr !important;
+  .nav-mobile {
+    display: flex !important;
   }
 
-  /* Hero */
+  /* Hero landing — 1 colonne sur mobile */
   .hero-grid {
     grid-template-columns: 1fr !important;
   }
 
-  /* Texte */
-  .titre-hero {
-    font-size: 28px !important;
+  .hero-mockup {
+    display: none !important;
   }
 
-  /* Sidebar */
-  aside {
-    width: 100% !important;
-    position: relative !important;
-    height: auto !important;
+  .hero-titre {
+    font-size: 32px !important;
   }
 
-  .ml-sidebar {
+  /* Grilles */
+  .grid-3 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Sections padding */
+  .section-padding {
+    padding: 2rem 1rem !important;
+  }
+
+  /* Blog grille — 1 colonne sur mobile */
+  .blog-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Article vedette */
+  .article-vedette {
+    grid-template-columns: 1fr !important;
+  }
+
+  .article-vedette-emoji {
+    display: none !important;
+  }
+
+  /* Contact grille */
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Inscription grille */
+  .inscription-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .inscription-left {
+    display: none !important;
+  }
+
+  /* Tableau de bord sidebar */
+  .dashboard-sidebar {
+    display: none !important;
+  }
+
+  .dashboard-content {
     margin-left: 0 !important;
   }
+
+  /* Stats grid */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Charts grid */
+  .charts-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Tables — scroll horizontal */
+  .table-container {
+    overflow-x: auto !important;
+  }
+
+  /* Formulaires */
+  .form-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Devises grid */
+  .devises-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Valeurs grid */
+  .valeurs-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* CTA buttons */
+  .cta-buttons {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .cta-buttons a, .cta-buttons button {
+    text-align: center !important;
+  }
+
+  /* Cartes stats dashboard */
+  .dashboard-stats {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Textes */
+  h1 { font-size: 28px !important; }
+  h2 { font-size: 22px !important; }
+}
+
+@media (max-width: 480px) {
+  .grid-4 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .dashboard-stats {
+    grid-template-columns: 1fr !important;
+  }
+
+  h1 { font-size: 24px !important; }
 }
